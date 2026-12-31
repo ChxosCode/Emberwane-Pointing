@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#131416" />
+    <link rel="icon" type="image/png" href="/Emberwane-Pointing/live/emberwane.png" />
+    <title>Emberwane · Explore the Sky</title>
+    <style>#startup{box-sizing:border-box;color:#e9ebee;text-align:center;background:#131416;place-content:center;justify-items:center;padding:16px;font:14px/1.5 -apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif;display:grid;position:fixed;inset:0;overflow:auto}#startup-message{max-width:42ch}#startup-message[role=alert]{color:#ffda80}#startup button{color:#141517;min-height:44px;font:inherit;cursor:pointer;background:#e9ebee;border:none;border-radius:3px;margin-top:16px;padding:8px 18px;font-weight:600}#startup button:focus-visible{color:#fff;background:#50545c;outline:none}@media (forced-colors:active){#startup button:focus-visible{forced-color-adjust:none;color:highlighttext;background:highlight}}#startup button[hidden]{display:none}</style>
+    <script>
+      // Run before Vite's generated links and entry. Even a missing static
+      // dependency must leave a usable document without the Vue application.
+      ;(() => {
+        let mount
+        let failed = false
+        function show(text, retry = false) {
+          const message = document.getElementById('startup-message')
+          if (!message) {
+            document.addEventListener('readystatechange', () => show(text, retry), { once: true })
+            return
+          }
+          if (failed) message.setAttribute('role', 'alert')
+          message.textContent = text
+          const button = document.getElementById('startup-reload')
+          button.hidden = !retry
+          button.onclick = () => location.reload()
+        }
+        show('Starting the sky…')
+        const slow = setTimeout(() => show('Starting the sky is taking longer than usual.'), 8000)
+        const stalled = setTimeout(
+          () => show('Still starting. You can wait or reload the page.', true),
+          30000,
+        )
+
+        function finish() {
+          clearTimeout(slow)
+          clearTimeout(stalled)
+          removeEventListener('error', onError, true)
+          document.removeEventListener('load', onLoad, true)
+        }
+        function fail() {
+          failed = true
+          finish()
+          show('Emberwane could not start. Check your connection and reload the page.', true)
+        }
+        function onError(event) {
+          const target = event.target
+          if (
+            event instanceof ErrorEvent ||
+            target instanceof HTMLScriptElement ||
+            (target instanceof HTMLLinkElement && target.rel === 'stylesheet')
+          ) {
+            fail()
+          }
+        }
+        function onLoad(event) {
+          const target = event.target
+          if (
+            target instanceof HTMLScriptElement &&
+            target.hasAttribute('data-startup-entry') &&
+            !mount
+          )
+            return fail()
+          if (target instanceof HTMLLinkElement && target.hasAttribute('data-startup-style')) {
+            if (!target.sheet?.cssRules.length) return fail()
+            target.removeAttribute('data-startup-style')
+            target.removeAttribute('media')
+            tryMount()
+          }
+        }
+        function tryMount() {
+          if (!mount || failed || document.querySelector('[data-startup-style]')) return
+          mount()
+          finish()
+          document.getElementById('startup').remove()
+          delete window.startEmberwane
+        }
+        addEventListener('error', onError, true)
+        document.addEventListener('load', onLoad, true)
+        window.startEmberwane = (callback) => {
+          mount = callback
+          tryMount()
+        }
+      })()
+    </script>
+    <script data-startup-entry type="module" crossorigin src="/Emberwane-Pointing/live/assets/index-HHqgKxOh.js"></script>
+    <link rel="modulepreload" crossorigin href="/Emberwane-Pointing/live/assets/science--6a_wGav.js">
+    <link rel="modulepreload" crossorigin href="/Emberwane-Pointing/live/assets/registry-BUNwkQjV.js">
+    <link rel="modulepreload" crossorigin href="/Emberwane-Pointing/live/assets/sky-names-CjyuGbhY.js">
+    <link rel="modulepreload" crossorigin href="/Emberwane-Pointing/live/assets/daylight-CBXNzHV7.js">
+    <link rel="modulepreload" crossorigin href="/Emberwane-Pointing/live/assets/flightReadings-oa_HDclT.js">
+    <link rel="modulepreload" crossorigin href="/Emberwane-Pointing/live/assets/three-core-DOd_Us2d.js">
+    <link rel="modulepreload" crossorigin href="/Emberwane-Pointing/live/assets/sky-renderer-DRUBIN8C.js">
+    <link rel="modulepreload" crossorigin href="/Emberwane-Pointing/live/assets/three-webgl-C0MeHFDf.js">
+    <link rel="modulepreload" crossorigin href="/Emberwane-Pointing/live/assets/index-HHqgKxOh.js">
+    <link rel="modulepreload" crossorigin href="/Emberwane-Pointing/live/assets/workspace-BDHn22Nr.js">
+    <link rel="stylesheet" data-startup-style media="not all" crossorigin href="/Emberwane-Pointing/live/assets/index-D3dLsdZD.css">
+  </head>
+  <body>
+    <div id="startup">
+      <div role="status" id="startup-message"></div>
+      <noscript>Enable JavaScript to run the simulator.</noscript>
+      <button type="button" hidden id="startup-reload">Reload</button>
+    </div>
+    <div id="app"></div>
+  </body>
+</html>
